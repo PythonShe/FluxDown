@@ -467,7 +467,7 @@ jobs:
             "import sys,json; print(','.join(json.load(sys.stdin).get('status',[])))")
           echo "Publish status codes: ${STATUS}"
 
-          if echo "${STATUS}" | grep -qi "error"; then
+          if grep -qi "error" <<< "${STATUS}"; then
             echo "::error::Chrome Web Store publish failed (status=${STATUS})"
             exit 1
           fi
